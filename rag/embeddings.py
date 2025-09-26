@@ -72,7 +72,7 @@ class RemoteOpenAI(Embeddings):
             List of embeddings.
         """
         res = requests.post(
-            f"{self._base_url}",
+            f"{self._base_url}/embeddings",
             headers={
                 "Authorization": f"Bearer {self._api_key}",
                 "Content-Type": "application/json",
@@ -108,7 +108,6 @@ class RemoteOpenAI(Embeddings):
         return self.embed_documents([text])[0]
 
 
-
 class BGEEmbedding(Embeddings):
     """
     Embedding class for BGE model.
@@ -127,7 +126,8 @@ class BGEEmbedding(Embeddings):
         try:
             from FlagEmbedding import BGEM3FlagModel
         except Exception as e:
-            print("Module FlagEmbedding not found, please execute `poetry add flagembedding` first")
+            print(
+                "Module FlagEmbedding not found, please execute `poetry add flagembedding` first")
             exit(1)
         self.__model = BGEM3FlagModel(
             model_name_or_path=os.getenv("BGE_MODEL_PATH", "BAAI/bge-m3"),
@@ -172,7 +172,8 @@ class BGEEmbedding(Embeddings):
             return_colbert_vecs=False,
         )
         if do_sparse and do_dense:
-            dense = [embedding.tolist() for embedding in embed_res["dense_vecs"]]
+            dense = [embedding.tolist()
+                     for embedding in embed_res["dense_vecs"]]
             sparse = embed_res["lexical_weights"]
             return dense, sparse
         elif do_dense:
@@ -220,7 +221,8 @@ class BGEEmbedding(Embeddings):
         )
         scores = score_res["colbert+sparse+dense"]
         docs_with_scores = list(zip(scores, documents))
-        combined_sorted = sorted(docs_with_scores, key=lambda x: x[0], reverse=True)
+        combined_sorted = sorted(
+            docs_with_scores, key=lambda x: x[0], reverse=True)
         return [doc for _, doc in combined_sorted]
 
 
