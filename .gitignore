@@ -7,4 +7,4 @@ doc_repos/**
 *.db
 uploaded/**
 !.gitkeep
-.DS_Store
+.DS_Storedouban_movies_2021.json
